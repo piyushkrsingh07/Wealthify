@@ -1,11 +1,10 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Redirect } from "expo-router";
+
 
 export default function Index() {
-  return (
-    <View >
-      <Text>Subscribe To RoadSide Coder</Text>
-    </View>
-  );
+
+return <Redirect href="/(root)/(tabs)"/>;
+
 }
 
 
