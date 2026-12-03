@@ -92,16 +92,16 @@ export default function SignUpScreen() {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1 bg-brand-body"
       >
-         <View className="flex-1 justify-center px-6 -mt-16">
+         <View className="flex-1 justify-center px-6 -mt-8">
           <Image
             source={require("../../../assets/images/welth.png")}
-            className="w-36 h-16 mb-8"
+            className="w-32 h-14 mb-6"
             resizeMode="contain"
           />
-          <Text className="text-3xl font-bold text-[#1A1D26] mb-2 leading-tight">
+          <Text className="text-3xl font-bold text-[#1A1D26] tracking-tight mb-1.5 leading-tight">
             Verify your account
           </Text>
-          <Text className="text-brand-text-muted text-base mb-8">
+          <Text className="text-brand-text-muted text-[15px] mb-7">
             We sent a code to {email}
           </Text>
 
@@ -111,9 +111,7 @@ export default function SignUpScreen() {
             render={({field:{value,onChange}})=>{
                return (
                 <TextInput
-                 className=' border border-[#E8E6DF] bg-white 
-                 rounded-xl px-4 py-3 mb-2 text-[#1A1D26]
-                 '
+                 className='w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]'
                  placeholder='Enter Verification Code'
                  placeholderTextColor="#8A8D96"
                  onChangeText={onChange}
@@ -126,13 +124,13 @@ export default function SignUpScreen() {
           
           />
           {codeErrors.code && (
-            <Text className='text-brand-coral mb-4 text-sm'>
+            <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
               {codeErrors.code.message}
             </Text>
           )}
 
               {errors.fields.code && (
-            <Text className="text-brand-coral mb-4 text-sm">
+            <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
               {errors.fields.code.message}
             </Text>
           )}
@@ -140,24 +138,24 @@ export default function SignUpScreen() {
           <TouchableOpacity
    disabled={isLoading}
    onPress={() => handleCodeSubmit(onVerifyPress)()}
-    className="w-full bg-brand-blue py-4 rounded-xl items-center mb-4"
+    className="w-full bg-brand-blue py-4 rounded-xl items-center justify-center mt-2 mb-5"
    >
       {isLoading ? (
             <ActivityIndicator color="white" />
           ) : (
-            <Text className="text-white font-semibold text-base">Verify</Text>
+            <Text className="text-white font-semibold text-base tracking-wide">Verify</Text>
           )}
    </TouchableOpacity>
 
        <TouchableOpacity
             onPress={() => signUp.verifications.sendEmailCode()}
-            className="py-2"
+            className="items-center py-2.5"
           >
-            <Text className="text-brand-blue text-sm">I need a new code</Text>
+            <Text className="text-brand-blue text-sm font-medium">I need a new code</Text>
           </TouchableOpacity>
     
-              <TouchableOpacity onPress={() => signUp.reset()} className="py-2">
-            <Text className="text-brand-blue text-sm">Start over</Text>
+              <TouchableOpacity onPress={() => signUp.reset()} className="items-center py-2">
+            <Text className="text-brand-text-muted text-sm font-medium">Start over</Text>
           </TouchableOpacity>
 
 
@@ -181,29 +179,27 @@ export default function SignUpScreen() {
      behavior={Platform.OS === "ios"?"padding":"height"}
      className='flex-1 bg-brand-body'
    >
-    <View className='flex-1 justify-center px-6 -mt-16'>
+    <View className='flex-1 justify-center px-6 -mt-8'>
         <Image
          source={require("../../../assets/images/welth.png")}
-         className='w-36 h-16 mb-6'
+         className='w-32 h-14 mb-6'
          resizeMode='contain'
         />
-        <Text className='text-3xl font-bold text-[#1A1D26] mb-2 leading-tight'>
+        <Text className='text-3xl font-bold text-[#1A1D26] tracking-tight mb-1.5 leading-tight'>
            Create account
         </Text>
-         <Text className="text-brand-text-muted text-base mb-8">
+         <Text className="text-brand-text-muted text-[15px] mb-7">
           Track your money, powered by AI
         </Text>
    
-         <View className='flex-row gap-3 mb-2'>
+         <View className='flex-row gap-3 mb-3'>
           <Controller
             control={control}
             name="firstName"
             render={({field:{value,onChange}})=>{
                return (
                 <TextInput
-                 className='flex-1 border border-[#E8E6DF] bg-white 
-                 rounded-xl px-4 py-2 text-[#1A1D26]
-                 '
+                 className='flex-1 border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 text-[15px] text-[#1A1D26]'
                  placeholder='First  name'
                  placeholderTextColor="#8A8D96"
                  onChangeText={onChange}
@@ -222,9 +218,7 @@ export default function SignUpScreen() {
             render={({field:{value,onChange}})=>{
                return (
                 <TextInput
-                 className='flex-1 border border-[#E8E6DF] bg-white 
-                 rounded-xl px-4 py-2 text-[#1A1D26]
-                 '
+                 className='flex-1 border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 text-[15px] text-[#1A1D26]'
                  placeholder='Last name'
                  placeholderTextColor="#8A8D96"
                  onChangeText={onChange}
@@ -238,7 +232,7 @@ export default function SignUpScreen() {
           />
          </View>
        {(formErrors.firstName || formErrors.lastName) && (
-        <Text className='text-brand-coral mb-4 text-sm'>
+        <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
             {formErrors?.firstName?.message || formErrors.lastName?.message}
 
         </Text>
@@ -250,9 +244,7 @@ export default function SignUpScreen() {
             render={({field:{value,onChange}})=>{
                return (
                 <TextInput
-                 className=' border border-[#E8E6DF] bg-white 
-                 rounded-xl px-4 py-3 mb-2 text-[#1A1D26]
-                 '
+                 className='w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]'
                  placeholder='Email Address'
                  placeholderTextColor="#8A8D96"
                  onChangeText={onChange}
@@ -266,14 +258,14 @@ export default function SignUpScreen() {
           />
 
             {formErrors.email && (
-        <Text className='text-brand-coral mb-4 text-sm'>
+        <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
             {formErrors?.email?.message || formErrors.lastName?.message}
 
         </Text>
        )}
 
        {errors.fields.emailAddress && (
-        <Text className='text-brand-coral mb-4 text-sm'>
+        <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
             {errors.fields.emailAddress.message || formErrors.lastName?.message}
 
         </Text>
@@ -285,9 +277,7 @@ export default function SignUpScreen() {
             render={({field:{value,onChange}})=>{
                return (
                 <TextInput
-                 className=' border border-[#E8E6DF] bg-white 
-                 rounded-xlmb-1 px-4 py-3 mb-2 text-[#1A1D26]
-                 '
+                 className='w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]'
                  placeholder='Password'
                  placeholderTextColor="#8A8D96"
                  onChangeText={onChange}
@@ -301,14 +291,14 @@ export default function SignUpScreen() {
           />
 
             {formErrors.password && (
-        <Text className='text-brand-coral mb-4 text-sm'>
+        <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
             {formErrors?.password?.message || formErrors.lastName?.message}
 
         </Text>
        )}
 
        {errors.fields.password && (
-        <Text className='text-brand-coral mb-4 text-sm'>
+        <Text className='text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium'>
             {errors.fields.password.message || formErrors.lastName?.message}
 
         </Text>
@@ -317,21 +307,21 @@ export default function SignUpScreen() {
    <TouchableOpacity
    disabled={isLoading}
    onPress={() => handleSubmit(onSignUpPress)()}
-    className="w-full bg-brand-blue py-4 rounded-xl items-center mb-4"
+    className="w-full bg-brand-blue py-4 rounded-xl items-center justify-center mt-2 mb-5"
    >
       {isLoading ? (
             <ActivityIndicator color="white" />
           ) : (
-            <Text className="text-white font-semibold text-base">Sign Up</Text>
+            <Text className="text-white font-semibold text-base tracking-wide">Sign Up</Text>
           )}
    </TouchableOpacity>
        
-        <View className="flex-row justify-center">
-          <Text className="text-brand-text-muted">
+        <View className="flex-row justify-center items-center mt-1">
+          <Text className="text-brand-text-muted text-sm">
             Already have an account?{" "}
           </Text>
           <Link href="/sign-in">
-            <Text className="text-brand-blue font-semibold">Sign In</Text>
+            <Text className="text-brand-blue font-semibold text-sm">Sign In</Text>
           </Link>
         </View>
 

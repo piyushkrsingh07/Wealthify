@@ -92,13 +92,13 @@ export default function SignIn() {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1 bg-brand-body"
       >
-        <View className="flex-1 justify-center px-6 -mt-16">
+        <View className="flex-1 justify-center px-6 -mt-8">
           <Image
             source={require("../../../assets/images/welth.png")}
-            className="w-36 h-16 mb-8"
+            className="w-32 h-14 mb-6"
             resizeMode="contain"
           />
-          <Text className="text-3xl font-bold text-[#1A1D26] mb-2 leading-tight">
+          <Text className="text-3xl font-bold text-[#1A1D26] tracking-tight mb-2 leading-tight">
             Verify your account
           </Text>
 
@@ -108,7 +108,7 @@ export default function SignIn() {
             render={({ field: { value, onChange } }) => {
               return (
                 <TextInput
-                  className="border border-[#E8E6DF] bg-white rounded-xl px-4 py-3 mb-2 text-[#1A1D26]"
+                  className="w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]"
                   placeholder="Enter verification code"
                   placeholderTextColor="#8A8D96"
                   value={value}
@@ -118,12 +118,12 @@ export default function SignIn() {
             }}
           />
           {codeErrors.code && (
-            <Text className="text-brand-coral mb-4 text-sm">
+            <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
               {codeErrors.code.message}
             </Text>
           )}
           {errors.fields.code && (
-            <Text className="text-brand-coral mb-4 text-sm">
+            <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
               {errors.fields.code.message}
             </Text>
           )}
@@ -131,24 +131,24 @@ export default function SignIn() {
           <TouchableOpacity
             onPress={() => handleCodeSubmit(onVerifyPress)()}
             disabled={isLoading}
-            className="w-full bg-brand-blue py-4 rounded-xl items-center mb-4"
+            className="w-full bg-brand-blue py-4 rounded-xl items-center justify-center mt-2 mb-5"
           >
             {isLoading ? (
               <ActivityIndicator color="white" />
             ) : (
-              <Text className="text-white font-semibold text-base">Verify</Text>
+              <Text className="text-white font-semibold text-base tracking-wide">Verify</Text>
             )}
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => signIn.mfa.sendEmailCode()}
-            className="py-2"
+            className="items-center py-2.5"
           >
-            <Text className="text-brand-blue text-sm">I need a new code</Text>
+            <Text className="text-brand-blue text-sm font-medium">I need a new code</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => signIn.reset()} className="py-2">
-            <Text className="text-brand-blue text-sm">Start over</Text>
+          <TouchableOpacity onPress={() => signIn.reset()} className="items-center py-2">
+            <Text className="text-brand-text-muted text-sm font-medium">Start over</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
@@ -160,16 +160,16 @@ export default function SignIn() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       className="flex-1 bg-brand-body"
     >
-      <View className="flex-1 justify-center px-6 -mt-16">
+      <View className="flex-1 justify-center px-6 -mt-8">
         <Image
           source={require("../../../assets/images/welth.png")}
-          className="w-36 h-16 mb-8"
+          className="w-32 h-14 mb-6"
           resizeMode="contain"
         />
-        <Text className="text-3xl font-bold text-[#1A1D26] mb-2 leading-tight">
+        <Text className="text-3xl font-bold text-[#1A1D26] tracking-tight mb-1.5 leading-tight">
           Welcome back
         </Text>
-        <Text className="text-brand-text-muted text-base mb-8">
+        <Text className="text-brand-text-muted text-[15px] mb-7">
           Sign in to your account
         </Text>
 
@@ -179,7 +179,7 @@ export default function SignIn() {
           render={({ field: { value, onChange } }) => {
             return (
               <TextInput
-                className="border border-[#E8E6DF] bg-white rounded-xl px-4 py-3 mb-2 text-[#1A1D26]"
+                className="w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]"
                 placeholder="Email Address"
                 placeholderTextColor="#8A8D96"
                 value={value}
@@ -190,12 +190,12 @@ export default function SignIn() {
           }}
         />
         {formErrors.email && (
-          <Text className="text-brand-coral mb-4 text-sm">
+          <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
             {formErrors.email.message}
           </Text>
         )}
         {errors.fields.identifier && (
-          <Text className="text-brand-coral mb-4 text-sm">
+          <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
             {errors.fields.identifier.message}
           </Text>
         )}
@@ -206,7 +206,7 @@ export default function SignIn() {
           render={({ field: { value, onChange } }) => {
             return (
               <TextInput
-                className="border border-[#E8E6DF] bg-white rounded-xl px-4 py-3 mb-2 text-[#1A1D26]"
+                className="w-full border border-[#E5E2DA] bg-white rounded-xl px-4 py-3.5 mb-3 text-[15px] text-[#1A1D26]"
                 placeholder="Password"
                 placeholderTextColor="#8A8D96"
                 value={value}
@@ -217,12 +217,12 @@ export default function SignIn() {
           }}
         />
         {formErrors.password && (
-          <Text className="text-brand-coral mb-4 text-sm">
+          <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
             {formErrors.password.message}
           </Text>
         )}
         {errors.fields.password && (
-          <Text className="text-brand-coral mb-4 text-sm">
+          <Text className="text-brand-coral -mt-1.5 mb-3 ml-1 text-xs font-medium">
             {errors.fields.password.message}
           </Text>
         )}
@@ -230,21 +230,21 @@ export default function SignIn() {
         <TouchableOpacity
           onPress={() => handleSubmit(onSignInPress)()}
           disabled={isLoading}
-          className="w-full bg-brand-blue py-4 rounded-xl items-center mb-4"
+          className="w-full bg-brand-blue py-4 rounded-xl items-center justify-center mt-2 mb-5"
         >
           {isLoading ? (
             <ActivityIndicator color="white" />
           ) : (
-            <Text className="text-white font-semibold text-base">Sign In</Text>
+            <Text className="text-white font-semibold text-base tracking-wide">Sign In</Text>
           )}
         </TouchableOpacity>
 
-        <View className="flex-row justify-center">
-          <Text className="text-brand-text-muted">
+        <View className="flex-row justify-center items-center mt-1">
+          <Text className="text-brand-text-muted text-sm">
             Don&apos;t have an account?{" "}
           </Text>
           <Link href="/sign-up">
-            <Text className="text-brand-blue font-semibold">Sign Up</Text>
+            <Text className="text-brand-blue font-semibold text-sm">Sign Up</Text>
           </Link>
         </View>
       </View>
