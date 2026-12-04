@@ -7,9 +7,6 @@ export  function useSupabase(){
 
   
 
-   
-
-
     const client=useMemo(
         ()=>createClerkSupabaseClient(()=>getToken()),
         [] // empty deps-create the client once , get token captured

@@ -16,6 +16,16 @@ export function createClerkSupabaseClient(
 ){
     return createClient(supabaseUrl, supabaseAnonKey,{
         async accessToken() {
+            const token=await getToken()
+
+            if (token) {
+  const payload = JSON.parse(
+    atob(token.split(".")[1])
+  );
+
+  console.log("JWT role:", payload.role);
+  console.log("JWT subject:", payload.sub);
+}
             return getToken();
         }
     })
