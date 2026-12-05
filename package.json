@@ -8,6 +8,7 @@
     "@hookform/resolvers": "^7.0.10",
     "@react-native-vector-icons/feather": "^14.0.0",
     "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.4",
     "currency-codes": "^2.2.0",
     "currency-symbol-map": "^5.1.0",
     "expo": "~58.1.1",
