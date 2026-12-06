@@ -5,6 +5,7 @@
   "dependencies": {
     "@clerk/expo": "^4.18.0",
     "@expo/ui": "~58.1.0",
+    "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "^7.0.10",
     "@react-native-vector-icons/feather": "^14.0.0",
     "@supabase/supabase-js": "^2.120.0",

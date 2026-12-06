@@ -78,7 +78,7 @@ export default function HomeScreen() {
     refetchBudget();
   };
 
-  console.log(accounts, "see accounts");
+  
 
   const totalBalance = useMemo(
     () => accounts.reduce((sum, account) => sum + account.balance, 0),
