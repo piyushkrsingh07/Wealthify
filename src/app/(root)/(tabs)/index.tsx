@@ -66,6 +66,8 @@ export default function HomeScreen() {
     refetch: refetchTransactions,
   } = useTransactionsQuery();
 
+  console.log(transactions,"see transactions")
+
   const { data: budget = null, refetch: refetchBudget } = useBudgetQuery();
 
   const loading = accountsLoading || transactionsLoading;
