@@ -1,6 +1,7 @@
 import { getCategoryConfig } from '@/constants/categories';
 import { Transaction } from '@/lib/services/transactions'
-import { formatPrice } from '@/lib/services/utils';
+import { formatPrice } from '@/lib/utils/formatPrice';
+
 import {Feather}from '@expo/vector-icons';
 import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -21,16 +22,16 @@ const TransactionRow = ({
     tx:Transaction;
     onDelete?:()=>void
 }) => {
-    console.log(tx,"see transactions")
+
 
     const config=getCategoryConfig(tx.category)
-    console.log(config,"see config of category")
+  
     const isIncome = tx.type === "INCOME";
 
     const row=()=>{
         return (
              <View
-      className="flex-row items-center bg-white rounded-2xl border border-[#E8E6DF] pl-3 pr-3.5 py-4"
+      className="flex-row items-center bg-white rounded-2xl border border-[#E8E6DF] pl-3 pr-3.5 py-4 "
       style={{ borderLeftWidth: 3, borderLeftColor: config.color }}
     >
         <View
@@ -86,7 +87,7 @@ const TransactionRow = ({
 
     if(!onDelete){
         return (
-    <View className='mb-2.5'>
+    <View className='mb-4'>
         {row()}
 
     </View>
@@ -94,7 +95,7 @@ const TransactionRow = ({
     }
 
   return (
-    <View>
+    <View className="mb-2">
         <Swipeable
          overshootRight={false}
          renderRightActions={()=>(
@@ -108,7 +109,7 @@ const TransactionRow = ({
             </TouchableOpacity>
          )}
         >
-
+          {row()}
         </Swipeable>
     </View>
   )

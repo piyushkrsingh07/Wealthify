@@ -5,7 +5,8 @@ import { useAccountsQuery } from "@/hooks/queries/useAccountsQuery";
 import { useBudgetQuery } from "@/hooks/queries/useBudgetQuery";
 import { useTransactionsQuery } from "@/hooks/queries/useTransactionsQuery";
 import { Transaction } from "@/lib/services/transactions";
-import { formatPrice } from "@/lib/services/utils";
+import { formatPrice } from "@/lib/utils/formatPrice";
+
 import { useUserStore } from "@/store/userStore";
 import { useUser } from "@clerk/expo";
 import Feather from "@react-native-vector-icons/feather";
@@ -66,7 +67,7 @@ export default function HomeScreen() {
     refetch: refetchTransactions,
   } = useTransactionsQuery();
 
-  console.log(transactions,"see transactions")
+
 
   const { data: budget = null, refetch: refetchBudget } = useBudgetQuery();
 
@@ -133,10 +134,11 @@ export default function HomeScreen() {
 
   function getGreeting() {
     const hour = new Date().getHours();
+    console.log(hour,"see hpue")
 
     if (hour < 12) return "Good Morning";
     if (hour < 18) return "Good afternoon";
-    else "Good Evening";
+    else return "Good Evening";
   }
 
   // console.log(expenseBreakdown,"see breakdown")
