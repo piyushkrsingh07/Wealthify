@@ -4,8 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 
 
 
-const GEMINI_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
+
 
 
 const ai = new GoogleGenAI({
@@ -61,9 +60,19 @@ const RESPONSE_SCHEMA = {
   ],
 } ;
 
-const responseSchema = z.fromJSONSchema(
-  RESPONSE_SCHEMA as Parameters<typeof z.fromJSONSchema>[0]
-);
+const categoryKeys = [
+  ...CATEGORY_KEYS_EXPENSE,
+  ...CATEGORY_KEYS_INCOME,
+] as [CategoryKey, ...CategoryKey[]];
+
+const responseSchema = z.object({
+  type: z.enum(["EXPENSE", "INCOME"]).nullable(),
+  amount: z.number().nullable(),
+  category: z.enum(categoryKeys).nullable(),
+  description: z.string().nullable(),
+  date: z.string().nullable(),
+  transcript: z.union([z.string(), z.null()]),
+});
 
 async function callGemini(
     promptText:string,
@@ -73,10 +82,10 @@ async function callGemini(
   if (!apiKey) throw new Error("Missing EXPO_PUBLIC_GEMINI_API_KEY");
 
 
-  const ai = new GoogleGenAI({ apiKey });
+
 
    const response = await ai.models.generateContent({
-    model: "gemini-3.1-flash-lite",
+    model: "gemini-3.5-flash-lite",
 
     contents: [
       {
@@ -94,15 +103,40 @@ async function callGemini(
     },
   });
 
+  console.log(response,"see response")
+
     const generatedText = response.text;
+
+    console.log(generatedText,"genearated answer")
 
   if (!generatedText) {
     throw new Error("No response from Gemini");
   }
 
-  return responseSchema.parse(
-    JSON.parse(generatedText)
-  ) as ExtractedTransaction;
+const parsedData = JSON.parse(generatedText);
+
+console.log(parsedData,"see parsed data")
+
+
+const normalizedData = {
+  ...parsedData,
+  description: parsedData.description ?? null,
+  date: parsedData.date ?? null,
+  transcript: parsedData.transcript ?? null,
+};
+
+console.log(normalizedData,"see normalized data")
+
+const result = responseSchema.safeParse(normalizedData);
+
+console.log(result,"see result")
+
+if (!result.success) {
+  console.error("Gemini response failed validation:", result.error.issues);
+  throw result.error;
+}
+
+return result.data;
 }
 
 export async function extractTransactionFromReceipt(
@@ -141,6 +175,7 @@ export async function extractTransactionFromVoice(
 
   return callGemini(prompt, { mimeType, data: base64Audio });
 }
+
 
 
 

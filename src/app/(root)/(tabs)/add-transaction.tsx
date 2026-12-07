@@ -7,8 +7,11 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Alert,
+  StyleSheet,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { type ComponentRef, useEffect, useRef, useState } from "react";
+import { BlurTargetView, BlurView } from "expo-blur";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Account } from "@/lib/services/account";
 import {
@@ -22,13 +25,16 @@ import { useCreateTransactionMutation } from "@/hooks/mutations/useTransactionDe
 import { InputMethod } from "@/lib/services/transactions";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "@/constants/categories";
+import { CategoryKey, EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "@/constants/categories";
 import Feather from "@react-native-vector-icons/feather";
 import AIActionCard from "@/components/AIActionCard";
 import { AI_GRADIENT, AI_GRADIENT_REVERSE } from "@/constants/theme";
 import PillGroup from "@/components/PillGroup";
-import { format } from "date-fns";
+import { format, isValid } from "date-fns";
 import { CalendarPicker } from "@/components/CalendarPicker";
+import ReceiptScannerModal from "@/components/ReceiptScannerModal";
+import { ExtractedTransaction, extractTransactionFromReceipt } from "@/lib/services/extractTransaction";
+import VoiceRecorderModal from "@/components/VoiceRecorderModal";
 
 
 const DEFAULT_VALUES = (accounts: Account[]): TransactionFormValues => ({
@@ -50,13 +56,14 @@ export default function AddTransaction() {
   const router = useRouter();
   const params = useLocalSearchParams<{ action?: string }>();
 
+
   const {
     data: accounts = [],
     isLoading: loadingAccounts,
     isError: accountError,
   } = useAccountsQuery();
 
-  console.log(accounts, "see accounts");
+ 
 
   const { mutateAsync: createTransaction, isPending: saving } =
     useCreateTransactionMutation();
@@ -68,6 +75,8 @@ export default function AddTransaction() {
   const [scanning, setScanning] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
+  const voiceBlurTargetRef = useRef<ComponentRef<typeof View> | null>(null);
+
 
   const {
     control,
@@ -129,8 +138,77 @@ export default function AddTransaction() {
   };
   }
 
+  const applyExtraction=(result:ExtractedTransaction)=>{
+    const categoryList=result.type === "INCOME" ? INCOME_CATEGORIES:EXPENSE_CATEGORIES
+
+    const isValidCategory=(key:CategoryKey|null):key is CategoryKey =>
+            !!key && categoryList.some((c) => c.key === key);
+
+    if (result.type) setValue("type", result.type);
+    if (isValidCategory(result.category)) setValue("category", result.category);
+    if (result.amount != null) setValue("amount", String(result.amount));
+    if (result.description) setValue("description", result.description);
+    if (result.date) {
+      const parsedDate = new Date(result.date);
+      if (isValid(parsedDate) && parsedDate <= new Date()) {
+        setValue("date", parsedDate);
+      }
+    } 
+
+    const missing=[
+      result.amount == null && "amount", // if true returns the amount
+      !isValidCategory(result.category) && "category"
+    ].filter(Boolean)
+
+     if (missing.length > 0) {
+      Alert.alert(
+        "Review before saving",
+        `Couldn't confidently read the ${missing.join(" and ")}. Please fill it in.`
+      );
+    }
+
+  }
+  const handleReceiptCaptured=async(base64:string,mimeType:string)=>{
+    setScannerOpen(false)
+    setScanning(true)
+
+    try{
+      const extracted=await extractTransactionFromReceipt(base64,mimeType)
+      console.log(extracted,"see extracted")
+      applyExtraction(extracted)
+      setInputMethod("RECEIPT_SCAN")
+      console.log(extracted,"finally extracted")
+    }catch(error){
+      console.error("Receipt scan failed:", error);
+      Alert.alert("Error", "Couldn't read that receipt. Try again or enter it manually.");
+    }finally{
+      setScanning(false)
+    }
+  }
+
+  const handleVoiceExtracted=(result:ExtractedTransaction)=>{
+    applyExtraction(result)
+    setVoiceTranscript(result.transcript)
+    setInputMethod("VOICE")
+  }
+
+  useEffect(()=>{
+    if(params.action === "scan"){
+      setScannerOpen(true)
+      router.setParams({action:undefined})
+    }else if(params.action === "voice"){
+      setVoiceModalOpen(true)
+      router.setParams({action:undefined})
+    }
+
+  },[params.action,router])
+
+
+
   return (
     <SafeAreaView className="flex-1 bg-brand-body" edges={["top"]}>
+      <BlurTargetView ref={voiceBlurTargetRef} style={{ flex: 1 }}>
+    
       <View className="px-5 pt-3 pb-2">
         <Text className="text-brand-bg text-xl font-semibold">
           Add transaction
@@ -352,6 +430,51 @@ export default function AddTransaction() {
           </ScrollView>
         )}
       </KeyboardAvoidingView>
+      </BlurTargetView>
+ 
+
+{scanning && (
+  <View className="absolute inset-0 items-center justify-center
+  bg-black/40">
+    <View className="bg-white rounded-2xl px-6 py-5 items-center ">
+      <ActivityIndicator color="#4A9EFF"/>
+      <Text className="text-brand-bg text-sm mt-3">
+         Reading receipt...
+      </Text>
+    </View>
+
+  </View>
+)}
+
+<ReceiptScannerModal
+ visible={scannerOpen}
+ onClose={()=>setScannerOpen(false)}
+ onCaptured={handleReceiptCaptured}
+
+/>
+
+{voiceModalOpen && (
+  <BlurView
+    blurTarget={voiceBlurTargetRef}
+    blurMethod={Platform.OS === "android" ? "dimezisBlurView" : undefined}
+    blurReductionFactor={2}
+    intensity={55}
+    tint="dark"
+    pointerEvents="none"
+    style={StyleSheet.absoluteFill}
+  />
+)}
+
+
+<VoiceRecorderModal 
+visible={voiceModalOpen}
+onClose={()=>setVoiceModalOpen(false)}
+onExtracted={handleVoiceExtracted}
+
+
+/>
+
+
     </SafeAreaView>
   );
 }
