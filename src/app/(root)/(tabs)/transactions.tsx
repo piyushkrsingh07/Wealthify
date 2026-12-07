@@ -10,6 +10,7 @@ import { eachDayOfInterval, format, startOfDay, startOfMonth } from "date-fns";
 import { useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator, Alert, TextInput, ScrollView, FlatList, RefreshControl } from "react-native";
+import { BarChart } from "react-native-gifted-charts";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 
@@ -329,8 +330,73 @@ Alert.alert("Error","Couldn't export transactions")
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={loadData}/>
           }
+        ListHeaderComponent={
+  transactions?.length > 0 ? (
+               <View className="bg-white rounded-2xl border border-[#E8E6DF] p-4 mb-4">
+                <View className="flex-row justify-between items-center mb-3">
+                  <Text className="text-brand-bg text-xs font-medium">
+                    Daily income vs expense
+                  </Text>
+                  <View className="flex-row gap-3">
+                    <View className="flex-row items-center gap-1">
+                      <View className="w-2 h-2 rounded-full bg-brand-success" />
+                      <Text className="text-[10px] text-brand-text-secondary">
+                        Income
+                      </Text>
+                    </View>
+                    <View className="flex-row items-center gap-1">
+                      <View className="w-2 h-2 rounded-full bg-brand-coral" />
+                      <Text className="text-[10px] text-brand-text-secondary">
+                        Expense
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+
+                <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                >
+                  <BarChart
+                   data={dailyIncomeExpense}
+                   width={Math.max(dailyIncomeExpense.length*9,280)}
+                     height={120}
+                    barWidth={6}
+                    spacing={4}
+                    hideYAxisText
+                    xAxisColor="#E8E6DF"
+                    yAxisColor="transparent"
+                    rulesColor="#F0EEE7"
+                    noOfSections={3}
+                    xAxisLabelTextStyle={{ color: "#8A8D96", fontSize: 7 }}
+                    isThreeD={false}
+                    roundedTop
+                  />
+
+                </ScrollView>
+                </View>
+  ) : undefined
+  }
+          ListEmptyComponent={
+             <View className="items-center justify-center py-20">
+              <Feather name="inbox" size={32} color="#BDC3C7" />
+              <Text className="text-brand-text-muted text-sm mt-3">
+                {search ? "No matching transactions" : "No transactions yet"}
+              </Text>
+            </View>
+          }
           />
         )}
+
+            {/* Add transaction FAB - navigates to the Add tab */}
+      <TouchableOpacity
+        onPress={() => router.push("/(root)/(tabs)/add-transaction")}
+        className="absolute right-5 w-14 h-14 rounded-full bg-brand-bg items-center justify-center shadow-lg"
+        style={{ bottom: 90 }}
+        activeOpacity={0.85}
+      >
+        <Feather name="plus" size={24} color="#fff" />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }
