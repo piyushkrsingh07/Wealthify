@@ -142,6 +142,8 @@ export const INCOME_CATEGORIES = Object.entries(CATEGORIES)
   .filter(([, v]) => v.type === "INCOME")
   .map(([k, v]) => ({ key: k as CategoryKey, ...v }));
 
+  
+
 export const getCategoryConfig = (key: CategoryKey) => CATEGORIES[key];
 
 
