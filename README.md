@@ -19,6 +19,10 @@ The screenshots below are stored in [`assets/screenshots`](assets/screenshots).
   </tr>
   <tr>
     <td align="center"><strong>Profile</strong><br><img src="assets/screenshots/WhatsApp%20Image%202026-12-08%20at%2010.33.47%20%281%29.jpeg" width="260" alt="Wealthify profile screen screenshot"></td>
+    <td align="center"><strong>Voice logging</strong><br><img src="assets/screenshots/WhatsApp%20Image%202026-12-08%20at%2010.44.19.jpeg" width="260" alt="Wealthify voice transaction recording screenshot"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Receipt scanning</strong><br><img src="assets/screenshots/WhatsApp%20Image%202026-12-08%20at%2010.45.30.jpeg" width="260" alt="Wealthify receipt scanning screenshot"></td>
     <td></td>
   </tr>
 </table>
