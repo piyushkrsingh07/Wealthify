@@ -102,7 +102,7 @@ export default function AssistantScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-brand-body" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-brand-body" edges={["top","bottom"]}>
       <View className="px-5 pt-3 pb-2">
         <Text className="text-brand-bg text-xl font-semibold">Assistant</Text>
       </View>
@@ -119,7 +119,7 @@ export default function AssistantScreen() {
           contentContainerStyle={{
             paddingHorizontal: 20,
             paddingTop: 8,
-            paddingBottom: 12,
+            paddingBottom: 800,
           }}
           ListFooterComponent={
             sending ? (

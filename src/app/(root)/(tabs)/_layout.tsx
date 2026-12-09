@@ -30,7 +30,7 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Label>Transactions</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="add-transactions">
+      <NativeTabs.Trigger name="add-transaction">
         <NativeTabs.Trigger.Icon sf="plus.circle.fill"  md="add_circle" />
         <NativeTabs.Trigger.Label>Add</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>

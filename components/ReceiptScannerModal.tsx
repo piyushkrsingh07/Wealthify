@@ -72,7 +72,7 @@ export default function ReceiptScannerModal({
     <Modal visible={visible} animationType="slide">
       <View className="flex-1 bg-black">
         {permission?.granted && (
-          <CameraView ref={cameraRef} style={{ flex: 1 }} facing="back" />
+          <CameraView ref={cameraRef} style={{ flex: 1 }} facing="front" />
         )}
 
         <View className="absolute inset-0 items-center justify-center px-10">
@@ -81,7 +81,7 @@ export default function ReceiptScannerModal({
             style={{ borderStyle: "dashed" }}
           />
         </View>
-        <SafeAreaView className="absolute inset-0" edges={["top", "bottom"]}>
+        <SafeAreaView className="absolute inset-0 mt-10" edges={["top", "bottom"]}>
           <View className="flex-row items-center justify-between px-5 pt-3">
             <TouchableOpacity
               onPress={onClose}
